@@ -79,7 +79,7 @@ async def get_streaming_response(body: Completion):
 
         yield format_sse("done", {})
 
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001
         yield format_sse("error", {"message": str(exc)})
 
     finally:
