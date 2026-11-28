@@ -29,11 +29,11 @@ app.add_middleware(
 
 
 class Completion(BaseModel):
-    prompt: Annotated[str, Field(min_length=1, max_length=500)] = "Hello, how are you?"
+    prompt: Annotated[str, Field(min_length=3, max_length=500)] = "Hello, how are you?"
     system_prompt: str = "You are a helpful assistant."
     model: str = "gpt-4o-mini"
     temperature: Annotated[float, Field(ge=0.0, le=2.0)] = 0.2
-    max_tokens: Annotated[int, Field(ge=1, le=1000)] = 160
+    max_tokens: Annotated[int, Field(ge=10, le=1000)] = 160
 
 
 @app.get("/")
